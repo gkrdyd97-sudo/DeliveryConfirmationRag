@@ -114,9 +114,9 @@
         "rate": 0.824
       },
       "evidence_ok": {
-        "sum": 13,
+        "sum": 14,
         "n": 17,
-        "rate": 0.765
+        "rate": 0.824
       },
       "no_answer_ok": {
         "sum": 3,
