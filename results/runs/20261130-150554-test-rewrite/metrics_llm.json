@@ -2,7 +2,7 @@
   "run_id": "20261130-150554-test-rewrite",
   "split": "test",
   "final_eligible": true,
-  "grade_source": "LLM 판정만 사용 (사람 검토 없음): gpt-6-luna / judge-cf5fd12e1a",
+  "grade_source": "LLM 판정만 사용 (사람 검토 없음): gpt-6-luna / judge-12826f455b",
   "configs": {
     "CR": {
       "hit@5": {
@@ -41,9 +41,9 @@
         "rate": 0.882
       },
       "evidence_ok": {
-        "sum": 15,
+        "sum": 16,
         "n": 17,
-        "rate": 0.882
+        "rate": 0.941
       },
       "no_answer_ok": {
         "sum": 3,

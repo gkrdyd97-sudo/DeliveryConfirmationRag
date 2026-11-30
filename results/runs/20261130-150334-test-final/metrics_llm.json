@@ -2,7 +2,7 @@
   "run_id": "20261130-150334-test-final",
   "split": "test",
   "final_eligible": true,
-  "grade_source": "LLM 판정만 사용 (사람 검토 없음): gpt-6-luna / judge-cf5fd12e1a",
+  "grade_source": "LLM 판정만 사용 (사람 검토 없음): gpt-6-luna / judge-12826f455b",
   "configs": {
     "A": {
       "hit@5": {
@@ -34,9 +34,9 @@
         "rate": 0.706
       },
       "evidence_ok": {
-        "sum": 13,
+        "sum": 14,
         "n": 17,
-        "rate": 0.765
+        "rate": 0.824
       },
       "no_answer_ok": {
         "sum": 3,
@@ -74,9 +74,9 @@
         "rate": 0.882
       },
       "evidence_ok": {
-        "sum": 14,
+        "sum": 15,
         "n": 17,
-        "rate": 0.824
+        "rate": 0.882
       },
       "no_answer_ok": {
         "sum": 3,
@@ -114,9 +114,9 @@
         "rate": 0.824
       },
       "evidence_ok": {
-        "sum": 14,
+        "sum": 15,
         "n": 17,
-        "rate": 0.824
+        "rate": 0.882
       },
       "no_answer_ok": {
         "sum": 3,

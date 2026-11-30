@@ -53,6 +53,7 @@ EVIDENCE_PROMPT = """너는 RAG 답변의 근거 검증자다. 아래 [인용 �
 - 주요 주장 중 인용 청크에서 확인되지 않는 내용이 있으면 0.
 - 답변이 맞는지 틀린지는 판단하지 않는다. 오직 '인용 청크가 답변을 뒷받침하는가'만 본다.
 - 인용은 답변 본문이 아니라 아래에 별도로 주어진다. 답변 본문에 [ID] 표시가 없어도 감점하지 않는다.
+- 각 청크의 '문서'와 '위치'(절 제목)도 근거의 일부다. 예: 문서가 블루프레임 규정이고 위치가 'TV 광고 송출용 마스터'면 그 청크의 내용은 블루프레임 TV 광고에 대한 것이다.
 reason에 판정 근거를 한국어 1~2문장으로 쓴다."""
 
 NOANSWER_PROMPT = """너는 RAG 답변 채점자다. 이 질문은 제공 문서에 답이 없는 질문이다.
@@ -67,9 +68,21 @@ class Verdict(BaseModel):
     reason: str
 
 
+# 판정 입력 형식 버전. 입력 구성을 바꾸면 올린다 (프롬프트 문장이 같아도 판정 버전이 달라지도록).
+# v2: 인용 청크에 문서 제목·절 경로를 함께 준다. v1에서는 본문만 줘서 "이 청크가 블루프레임 문서인지
+#     확인되지 않는다"는 이유로 근거 적합 0을 준 오판이 있었다(T12, T13 CR). 답변 생성 때도 제목·절 경로를 줬으므로 같은 조건으로 맞춘다.
+JUDGE_INPUT_VERSION = "2"
+
+
 def judge_prompt_version() -> str:
-    return "judge-" + sha256_text(CORRECT_PROMPT + EVIDENCE_PROMPT + NOANSWER_PROMPT
+    return "judge-" + sha256_text(JUDGE_INPUT_VERSION + CORRECT_PROMPT + EVIDENCE_PROMPT + NOANSWER_PROMPT
                                   + str(Verdict.model_json_schema()))[:10]
+
+
+def cited_block(cid: str, c: dict) -> str:
+    loc = c["location"]
+    where = " > ".join(loc.get("heading_path", [])) or f"p.{loc.get('page')}"
+    return f"[{cid}] (문서: {c['doc_title']} | 위치: {where})\n{c['text'][:1500]}"
 
 
 def make_judge(model: str, effort: str):
@@ -123,7 +136,7 @@ def judge_record(judge, rec: dict, item: dict, chunks: dict) -> dict:
     if not cites:
         out.update(llm_evidence_ok=0, reason_evidence="인용 0개", judge_method="llm+rule")
         return out
-    cited = "\n\n".join(f"[{cid}]\n{chunks[cid]['text'][:1500]}" for cid in cites if cid in chunks)
+    cited = "\n\n".join(cited_block(cid, chunks[cid]) for cid in cites if cid in chunks)
     v2 = ask(judge, EVIDENCE_PROMPT, f"[답변]\n{rec.get('answer')}\n\n[인용 청크]\n{cited}")
     out.update(llm_evidence_ok=v2.score, reason_evidence=v2.reason, judge_method="llm")
     return out
