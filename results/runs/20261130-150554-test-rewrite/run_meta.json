@@ -1,0 +1,29 @@
+{
+  "run_id": "20261130-150554-test-rewrite",
+  "split": "test",
+  "configs": [
+    "CR"
+  ],
+  "label": "rewrite",
+  "final_eligible": true,
+  "eval_version": "1.0",
+  "eval_frozen": true,
+  "eval_sha256": "56f30a1215bc399e",
+  "git_commit": "3e0c821b93e6d9e6b849f330ec7bb7dc7c97401f",
+  "versions": {
+    "index_version": "idx-0.1",
+    "chunks_file_sha256": "5e73d774bbc8c7e60228d2be2f2a3141c16c268e0fe168f728b46c71629aa72e",
+    "docs_sha256": "58e926dbf475b2f1",
+    "embedding_model": "text-embedding-3-small",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "generation_model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "prompt_version": "prompt-2010fa452f",
+    "rewrite_model": "gpt-6-luna",
+    "rewrite_prompt_version": "rw-5639d8f96b",
+    "config_sha256": "375de1c3d0b46490"
+  },
+  "started_at": "2026-11-30T06:05:54+00:00",
+  "finished_at": "2026-11-30T06:07:21+00:00",
+  "n_records": 20
+}

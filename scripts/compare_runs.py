@@ -3,6 +3,7 @@
 사용법:
     python scripts/compare_runs.py results/runs/<본평가> C results/runs/<리라이트> CR
     python scripts/compare_runs.py results/runs/<본평가> B results/runs/<본평가> C
+    ... --source llm   # 채점 기준을 LLM 판정으로
 
 출력: 문항별 Hit@5·상태·응답시간 변화와 리라이트 질의, 요약(개선/악화/동일).
 결과: <두 번째 run>/compare_<cfg1>_vs_<cfg2>.csv
@@ -14,6 +15,17 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+USE_LLM = "--source" in sys.argv and "llm" in sys.argv
+
+
+def load_llm_grades(run: Path) -> dict:
+    """llm_grades.csv를 grading.csv와 같은 열 이름으로 읽는다 (--source llm)."""
+    p = run / "llm_grades.csv"
+    if not p.exists():
+        return {}
+    with open(p, encoding="utf-8-sig") as f:
+        return {r["record_id"]: {c: r.get(f"llm_{c}", "") for c in ("answer_correct", "evidence_ok", "no_answer_ok")}
+                for r in csv.DictReader(f)}
 
 
 def load(run: Path, cfg: str):
@@ -24,6 +36,8 @@ def load(run: Path, cfg: str):
 
 
 def grades(run: Path) -> dict:
+    if USE_LLM:
+        return load_llm_grades(run)
     p = run / "grading.csv"
     if not p.exists():
         return {}
@@ -87,5 +101,5 @@ def main(run1: Path, cfg1: str, run2: Path, cfg2: str) -> int:
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
+    a = [x for x in sys.argv[1:] if x not in ("--source", "llm")]
     sys.exit(main(Path(a[0]), a[1], Path(a[2]), a[3]))

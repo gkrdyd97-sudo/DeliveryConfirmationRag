@@ -1,7 +1,8 @@
 """실행 기록을 채점·집계한다.
 
 사용법:
-    python scripts/score.py results/runs/<run_id>
+    python scripts/score.py results/runs/<run_id>                 # 사람 채점(grading.csv) 기준
+    python scripts/score.py results/runs/<run_id> --source llm    # LLM 판정(llm_grades.csv) 기준
 
 자동 계산:
     - Hit@5 (답변 가능 문항): 허용 근거 청크가 최종 상위 5개 안에 1개 이상 → 1. 검색 실패 → 0.
@@ -40,7 +41,10 @@ def hit5(rec: dict, item: dict) -> int:
 def write_grading(run: Path, recs: list[dict], items: dict) -> Path:
     path = run / "grading.csv"
     if path.exists():
-        return path
+        filled = any(row.get(c, "").strip() for row in read_grades(path).values() for c in GRADE_COLS)
+        if filled:  # 사람이 채점을 시작했으면 절대 덮어쓰지 않는다
+            return path
+        # 아직 아무도 채점하지 않았으면 최신 평가셋(근거 매핑)으로 다시 만든다
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["record_id", "question_id", "config", "type", "question", "required_facts",
@@ -65,16 +69,32 @@ def frac(vals: list[int]) -> dict:
     return {"sum": sum(vals), "n": len(vals), "rate": round(sum(vals) / len(vals), 3) if vals else None}
 
 
-def main(run: Path) -> int:
+def llm_grades(run: Path) -> tuple[dict, str]:
+    path = run / "llm_grades.csv"
+    if not path.exists():
+        raise SystemExit("llm_grades.csv 없음 → python scripts/llm_judge.py <run> 먼저 실행")
+    with open(path, encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+    if any(r.get("judge_status") == "error" for r in rows):
+        raise SystemExit("llm_grades.csv에 판정 오류가 있습니다. llm_judge.py를 다시 실행하세요.")
+    g = {r["record_id"]: {c: r.get(f"llm_{c}", "") for c in GRADE_COLS} for r in rows}
+    src = f"LLM 판정만 사용 (사람 검토 없음): {rows[0]['judge_model']} / {rows[0]['judge_prompt']}"
+    return g, src
+
+
+def main(run: Path, source: str = "human") -> int:
     run = run.resolve()
     meta, recs, items = load(run)
     grades = read_grades(write_grading(run, recs, items))
+    grade_source = "사람 채점 (grading.csv)"
+    if source == "llm":
+        grades, grade_source = llm_grades(run)
     by_cfg: dict[str, list[dict]] = defaultdict(list)
     for r in recs:
         by_cfg[r["config"]].append(r)
 
     metrics = {"run_id": meta["run_id"], "split": meta["split"], "final_eligible": meta["final_eligible"],
-               "configs": {}}
+               "grade_source": grade_source, "configs": {}}
     for cfg, rs in by_cfg.items():
         ans = [r for r in rs if items[r["question_id"]]["type"] != "no_answer"]
         noans = [r for r in rs if items[r["question_id"]]["type"] == "no_answer"]
@@ -104,8 +124,10 @@ def main(run: Path) -> int:
             m[col] = frac([int(v) for v in vals]) if vals and all(v in ("0", "1") for v in vals) else "미채점"
         metrics["configs"][cfg] = m
 
-    (run / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    sfx = "_llm" if source == "llm" else ""
+    (run / f"metrics{sfx}.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [f"# {meta['run_id']} ({meta['split']}, final_eligible={meta['final_eligible']})", "",
+             f"채점 출처: {grade_source}", "",
              "| 구성 | Hit@5 | 정답 충족 | 근거 적합 | 근거 없음 대응 | 검색 성공/시도 | 생성 성공/시도 | 응답시간 평균/중앙값 (n) |",
              "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for cfg, m in sorted(metrics["configs"].items()):
@@ -115,7 +137,7 @@ def main(run: Path) -> int:
                      f"{f(m['no_answer_ok'])} | {m['retrieval_calls']['ok']}/{m['retrieval_calls']['attempts']} | "
                      f"{m['generation_calls']['ok']}/{m['generation_calls']['attempts']} | "
                      f"{L['mean']}/{L['median']} ms ({L['n']}) |")
-    (run / "metrics.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (run / f"metrics{sfx}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0
 
@@ -128,4 +150,6 @@ def _count(it):
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1])))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    src = "llm" if "--source=llm" in sys.argv or ("--source" in sys.argv and "llm" in sys.argv) else "human"
+    sys.exit(main(Path(args[0]), src))

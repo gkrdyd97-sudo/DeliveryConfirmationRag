@@ -97,8 +97,12 @@ git add eval data/chunk_manifest.json config.yaml && git commit -m "freeze eval 
 python scripts/run_eval.py --split test --configs A,B,C --label final      # 60건
 python scripts/run_eval.py --split test --configs CR --label rewrite       # 20건 (별도 run)
 python scripts/score.py results/runs/<final>        # → grading.csv 생성
-#   grading.csv의 answer_correct / evidence_ok / no_answer_ok를 0/1로 채점, grader·reviewer 기입
-python scripts/score.py results/runs/<final>        # 채점 반영된 metrics.md
+python scripts/llm_judge.py results/runs/<final>    # LLM 판정 → llm_grades.csv
+python scripts/llm_judge.py results/runs/<rewrite>
+python scripts/score.py results/runs/<final> --source llm      # → metrics_llm.md
+python scripts/score.py results/runs/<rewrite> --source llm
+python scripts/failure_analysis.py results/runs/<final> --source llm
+#   사람 채점을 하는 경우: grading.csv를 채운 뒤 --source 없이 실행 (이 프로젝트는 LLM 판정만 사용, docs/problem.md v0.3)
 python scripts/score.py results/runs/<rewrite>
 python scripts/failure_analysis.py results/runs/<final>
 python scripts/compare_runs.py results/runs/<final> B results/runs/<final> C

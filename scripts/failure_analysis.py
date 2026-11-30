@@ -1,7 +1,8 @@
 """실행 기록을 실패 유형별로 분류한다.
 
 사용법:
-    python scripts/failure_analysis.py results/runs/<run_id>
+    python scripts/failure_analysis.py results/runs/<run_id>               # 사람 채점 기준
+    python scripts/failure_analysis.py results/runs/<run_id> --source llm  # LLM 판정 기준
 
 분류 (답변 가능 문항)
     error             검색·생성·형식 오류
@@ -24,6 +25,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ERRORS = {"retrieval_error", "generation_error", "parse_error"}
+USE_LLM = "--source" in sys.argv and "llm" in sys.argv
+
+def load_llm_grades(run: Path) -> dict:
+    """llm_grades.csv를 grading.csv와 같은 열 이름으로 읽는다 (--source llm)."""
+    p = run / "llm_grades.csv"
+    if not p.exists():
+        return {}
+    with open(p, encoding="utf-8-sig") as f:
+        return {r["record_id"]: {c: r.get(f"llm_{c}", "") for c in ("answer_correct", "evidence_ok", "no_answer_ok")}
+                for r in csv.DictReader(f)}
+
 
 
 def classify(rec: dict, item: dict, grade: dict) -> str:
@@ -56,7 +68,9 @@ def main(run: Path) -> int:
     items = {i["id"]: i for i in json.loads((ROOT / "eval" / f"{meta['split']}.json").read_text())["items"]}
     recs = [json.loads(l) for l in open(run / "records.jsonl", encoding="utf-8") if l.strip()]
     grades = {}
-    if (run / "grading.csv").exists():
+    if USE_LLM:
+        grades = load_llm_grades(run)
+    elif (run / "grading.csv").exists():
         with open(run / "grading.csv", encoding="utf-8-sig") as f:
             grades = {row["record_id"]: row for row in csv.DictReader(f)}
 
@@ -79,7 +93,8 @@ def main(run: Path) -> int:
             "error": rec.get("error") or rec.get("generation", {}).get("error", ""),
         })
 
-    with open(run / "failures.csv", "w", newline="", encoding="utf-8-sig") as f:
+    out_name = "failures_llm.csv" if USE_LLM else "failures.csv"
+    with open(run / out_name, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -91,9 +106,9 @@ def main(run: Path) -> int:
         print(f"| {cfg} | " + " | ".join(str(summary[cfg][k]) for k in kinds) + " |")
     if not grades or all(not v.get("answer_correct") for v in grades.values()):
         print("\n※ grading.csv 미채점: wrong_answer / bad_citation은 채점 후 다시 실행하면 분류됩니다.")
-    print(f"→ {(run / 'failures.csv').relative_to(ROOT)}")
+    print(f"→ {(run / out_name).relative_to(ROOT)}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1])))
+    sys.exit(main(Path([a for a in sys.argv[1:] if not a.startswith("--") and a != "llm"][0])))

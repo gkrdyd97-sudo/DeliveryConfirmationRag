@@ -1,0 +1,43 @@
+{
+  "run_id": "20261130-150554-test-rewrite",
+  "split": "test",
+  "final_eligible": true,
+  "grade_source": "사람 채점 (grading.csv)",
+  "configs": {
+    "CR": {
+      "hit@5": {
+        "sum": 16,
+        "n": 17,
+        "rate": 0.941
+      },
+      "retrieval_calls": {
+        "ok": 20,
+        "attempts": 20
+      },
+      "generation_calls": {
+        "ok": 20,
+        "attempts": 20
+      },
+      "status_counts": {
+        "ok_answer": 16,
+        "ok_insufficient": 4
+      },
+      "timeouts": 0,
+      "latency_ms_success": {
+        "n": 20,
+        "mean": 3864.6,
+        "median": 3822.8
+      },
+      "rewrite": {
+        "status_counts": {
+          "ok": 20
+        },
+        "entity_restored": 0,
+        "rewrite_ms_median": 1288.1
+      },
+      "answer_correct": "미채점",
+      "evidence_ok": "미채점",
+      "no_answer_ok": "미채점"
+    }
+  }
+}

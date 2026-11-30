@@ -1,0 +1,61 @@
+﻿record_id,question_id,config,type,llm_answer_correct,llm_evidence_ok,llm_no_answer_ok,llm_reason,judge_status,judge_ms,judge_model,judge_effort,judge_prompt
+03799d82a8e8,T01,A,direct,1,1,,답변의 월 1회 및 매월 첫 영업일이라는 주기가 필수 사실과 일치합니다. 인용된 청크에 SDR 레퍼런스 모니터의 주기가 동일하게 명시되어 있습니다.,ok,1960,gpt-6-luna,medium,judge-265608114a
+bace1a29bb0f,T01,B,direct,1,1,,"답변은 SDR 레퍼런스 모니터의 정기 캘리브레이션 주기를 월 1회, 매월 첫 영업일로 정확히 제시했습니다. 인용된 청크가 해당 주기를 직접 뒷받침합니다.",ok,2053,gpt-6-luna,medium,judge-265608114a
+fa2594575dd6,T01,C,direct,1,1,,"답변의 ‘월 1회, 매월 첫 영업일’이 필수 핵심 사실과 일치합니다. 인용 청크가 SDR 레퍼런스 모니터의 캘리브레이션 주기를 직접 뒷받침합니다.",ok,2042,gpt-6-luna,medium,judge-265608114a
+36ddb4b067dd,T02,A,direct,1,1,,답변은 MaxFALL 상한을 400 nit 이하로 정확히 제시했습니다. 인용된 청크에도 스트림원 HDR 마스터의 MaxFALL 상한이 400 nit 이하라고 명시되어 있습니다.,ok,1387,gpt-6-luna,medium,judge-265608114a
+782e52cfe3b4,T02,B,direct,1,1,,필수 사실인 MaxFALL 상한 400 nit 이하를 정확히 답했습니다. 인용 청크에도 해당 상한이 명시되어 있습니다.,ok,1538,gpt-6-luna,medium,judge-265608114a
+07f0860d45ac,T02,C,direct,1,1,,"필수 사실인 MaxFALL 상한 400 nit 이하를 정확히 답했으며, 인용 청크에도 해당 값이 명시되어 있습니다.",ok,1652,gpt-6-luna,medium,judge-265608114a
+aee892c27f8d,T03,A,direct,1,1,,답변이 UHD 송출본의 프레임레이트 59.94p와 색역 Rec.709를 모두 정확히 제시했습니다. 인용된 청크가 해당 규격을 명시적으로 뒷받침합니다.,ok,1481,gpt-6-luna,medium,judge-265608114a
+fe8b9d088e6f,T03,B,direct,1,1,,"답변의 59.94p와 Rec.709(SDR)는 필수 핵심 사실과 일치합니다. 인용 청크에 UHD 채널의 프레임레이트와 색역, SDR 납품이 명시되어 있습니다.",ok,3640,gpt-6-luna,medium,judge-265608114a
+41684eae9b8d,T03,C,direct,1,1,,"답변의 59.94p와 Rec.709 색역이 필수 사실과 일치하며, UHD를 Rec.709 SDR로 납품한다는 설명도 청크가 뒷받침합니다.",ok,2634,gpt-6-luna,medium,judge-265608114a
+685decae2b33,T04,A,direct,1,1,,"Critical 반려 시 재렌더 전 PM 승인, 재작업 티켓 발행, 전 구간 재검수를 한다는 필수 사실이 모두 맞습니다. 인용 청크가 처리 절차와 Critical 2회 이상 시 원인 분석서 작성까지 뒷받침합니다.",ok,1728,gpt-6-luna,medium,judge-265608114a
+267eff7deef2,T04,B,direct,1,1,,"Critical 처리 절차로 재렌더 전 PM 승인, 재작업 티켓 발행, 전 구간 재검수를 모두 맞게 답했습니다. 인용된 청크가 해당 절차와 Critical 2회 이상 시 원인 분석서 작성도 뒷받침합니다.",ok,2715,gpt-6-luna,medium,judge-265608114a
+ea0a0c62a0b8,T04,C,direct,1,1,,"답변에 재렌더 전 PM 승인과 전 구간 재검수가 모두 포함되어 있으며, 재작업 티켓 발행과 반복 반려 시 원인 분석서 작성도 인용 근거가 뒷받침합니다.",ok,1572,gpt-6-luna,medium,judge-265608114a
+8bde31c275d1,T05,A,direct,1,1,,필수 색관리 방식과 타임라인 색공간을 모두 문서와 일치하게 답했습니다. 인용 청크 [V01#2-001]이 두 주장을 직접 뒷받침합니다.,ok,1737,gpt-6-luna,medium,judge-265608114a
+07b83b750126,T05,B,direct,1,1,,답변의 기본 색관리 방식과 타임라인 색공간이 필수·기대 사실과 일치합니다. 인용 청크가 두 주장을 직접 뒷받침합니다.,ok,2028,gpt-6-luna,medium,judge-265608114a
+a737f29ad595,T05,C,direct,1,1,,필수 색관리 방식과 타임라인 색공간을 모두 정확히 답했습니다. 인용된 청크가 답변의 두 주장을 직접 뒷받침합니다.,ok,1785,gpt-6-luna,medium,judge-265608114a
+2e1948a56d20,T06,A,direct,1,1,,답변의 P3 D65 / SMPTE ST 2084 (PQ) 및 12비트가 필수 핵심 사실과 일치합니다. 인용된 HD·UHD 청크가 Dolby Vision HDR의 색역과 비트 심도를 직접 뒷받침합니다.,ok,2423,gpt-6-luna,medium,judge-265608114a
+807ac73a0895,T06,B,direct,1,1,,"답변은 Dolby Vision HDR의 색역을 P3 D65 / SMPTE ST 2084 (PQ), 비트 심도를 12비트로 정확히 제시했습니다. 인용된 HD 및 UHD 청크가 해당 규격을 뒷받침합니다.",ok,2552,gpt-6-luna,medium,judge-265608114a
+3d2f57a8a137,T06,C,direct,1,1,,"답변은 Dolby Vision HDR의 색역을 P3 D65 / SMPTE ST 2084 (PQ), 비트 심도를 12비트로 정확히 제시했습니다. 인용된 HD 및 UHD 영상 사양 청크가 해당 내용을 뒷받침합니다.",ok,1875,gpt-6-luna,medium,judge-265608114a
+aabfe7175682,T07,A,direct,1,1,,답변이 넷플릭스 Dolby Vision CM v4의 XML 버전으로 4.0.2 또는 5.1.0을 제시해 필수 사실과 일치합니다. 인용 청크도 해당 버전이 필요하다고 명시합니다.,ok,1869,gpt-6-luna,medium,judge-265608114a
+843d56994166,T07,B,direct,1,1,,필수 핵심 사실인 Dolby Vision XML 버전 4.0.2 또는 5.1.0을 정확히 답했습니다. 인용된 청크가 CM v4의 XML 버전을 명시적으로 뒷받침합니다.,ok,1462,gpt-6-luna,medium,judge-265608114a
+8fad8b697ee7,T07,C,direct,1,1,,"답변의 XML 버전(4.0.2 또는 5.1.0)이 필수 핵심 사실과 일치하며, UHD·HD 모두에 적용된다는 내용도 인용된 청크가 뒷받침합니다.",ok,2474,gpt-6-luna,medium,judge-265608114a
+51fdbe09fb45,T08,A,direct,0,1,,인용 청크는 HDR 납품 시 SDR을 함께 제출해야 한다고 뒷받침합니다. 하지만 필수 핵심 사실인 HDR·SDR 프레임 수 일치를 답변에서 누락했습니다.,ok,2094,gpt-6-luna,medium,judge-265608114a
+e4886cdb521d,T08,B,direct,1,1,,답변은 HDR 납품 시 대응 SDR 영상을 함께 제출해야 하고 HDR·SDR의 프레임 수가 일치해야 한다고 정확히 설명했습니다. 인용 청크가 두 주장 모두를 직접 뒷받침합니다.,ok,1800,gpt-6-luna,medium,judge-265608114a
+b8376d2d4633,T08,C,direct,0,1,,"SDR 버전을 함께 제출해야 한다는 내용은 맞지만, 필수 핵심 사실인 HDR·SDR 프레임 수 일치가 빠졌습니다. 인용된 청크는 SDR 동시 제출을 뒷받침합니다.",ok,4642,gpt-6-luna,medium,judge-265608114a
+394539c1333f,T09,A,direct,1,1,,"답변이 본 납품 전에 테스트 납품 단계를 거쳐야 한다고 정확히 설명하며, 인용문도 제작 납품 전 테스트 납품으로 콘텐츠와 워크플로를 검증한다고 뒷받침합니다.",ok,1874,gpt-6-luna,medium,judge-265608114a
+30cea4abdebe,T09,B,direct,1,1,,Prime Video의 Dolby Vision 본 납품 전에 콘텐츠와 납품 워크플로를 검증하는 테스트 납품 단계가 필요하다는 필수 사실을 맞게 답했습니다. 인용된 청크가 해당 요구사항을 직접 뒷받침합니다.,ok,1857,gpt-6-luna,medium,judge-265608114a
+9b1004f7934f,T09,C,direct,1,1,,Prime Video는 본 납품을 받기 전에 콘텐츠와 납품 워크플로를 검증하는 테스트 납품을 요구한다고 답해 필수 사실과 일치합니다. 인용된 청크가 테스트 납품 단계와 사전 연락 필요성을 뒷받침합니다.,ok,2039,gpt-6-luna,medium,judge-265608114a
+94b1d426605a,T10,A,direct,1,1,,답변이 색 태그 1-1-1과 primaries/transfer/matrix 모두 BT.709라는 필수 사실을 정확히 포함합니다. 인용 청크에도 해당 설정이 명시되어 있어 주요 주장을 뒷받침합니다.,ok,1457,gpt-6-luna,medium,judge-265608114a
+39edd32ffabb,T10,B,direct,1,1,,필수 사실인 색 태그 1-1-1과 primaries / transfer / matrix 모두 BT.709가 답변에 정확히 포함되어 있습니다. 인용 청크가 해당 색 태그를 직접 뒷받침합니다.,ok,1468,gpt-6-luna,medium,judge-265608114a
+07f5711c5516,T10,C,direct,1,1,,답변이 필수 색 태그인 1-1-1과 세 항목 모두 BT.709임을 정확히 제시했습니다. 인용된 청크에도 해당 색 태그가 명시되어 있습니다.,ok,1655,gpt-6-luna,medium,judge-265608114a
+ea3d40036192,T11,A,paraphrase_confusable,0,0,,"질문은 스트림원이 HDR10만 받고 Dolby Vision 메타데이터 XML은 불필요한지 묻지만, 답변은 정보 부족으로 결론을 제시하지 않아 필수 사실을 충족하지 못했습니다. 인용 청크는 적용 범위와 시행 시점만 뒷받침하며 Dolby Vision 납품 요건을 뒷받침하지 않습니다.",ok,2832,gpt-6-luna,medium,judge-265608114a
+a6f7f7f724b1,T11,B,paraphrase_confusable,1,1,,답변은 스트림원이 HDR10만 받고 Dolby Vision 마스터와 메타데이터는 제출할 필요가 없다고 정확히 설명했습니다. 인용 청크가 해당 내용을 직접 뒷받침합니다.,ok,1588,gpt-6-luna,medium,judge-265608114a
+42e4c5a76c67,T11,C,paraphrase_confusable,1,1,,답변은 스트림원이 HDR10만 받고 Dolby Vision 마스터와 메타데이터는 제출할 필요가 없다고 정확히 설명합니다. 인용 청크가 해당 내용을 직접 뒷받침합니다.,ok,1569,gpt-6-luna,medium,judge-265608114a
+15c86e4116e6,T12,A,paraphrase_confusable,1,1,,"답변의 감마 2.4가 필수 핵심 사실과 일치합니다. 인용된 청크도 Rec.709, 감마 2.4 기준임을 명시해 답변을 뒷받침합니다.",ok,1561,gpt-6-luna,medium,judge-265608114a
+48845e37e63a,T12,B,paraphrase_confusable,1,1,,"시스템 답변의 감마 2.4가 필수 핵심 사실과 일치합니다. 인용된 청크는 Rec.709, 감마 2.4 기준 그레이딩을 명시해 주장을 뒷받침합니다.",ok,1540,gpt-6-luna,medium,judge-265608114a
+b9fcf724e759,T12,C,paraphrase_confusable,1,1,,답변의 감마 2.4와 Rec.709 기준이 필수 핵심 사실에 부합합니다. 인용 청크가 해당 기준을 직접 뒷받침합니다.,ok,2065,gpt-6-luna,medium,judge-265608114a
+d1c20abe5980,T13,A,paraphrase_confusable,1,0,,"내부 기준상 940 초과가 3프레임 이상 연속이면 수정 대상이며, 고객사 서면 면제만 예외이므로 답변의 핵심 내용은 맞습니다. 다만 시스템 답변에 인용이 없어 evidence_ok는 0입니다.",ok,3143,gpt-6-luna,medium,judge-265608114a
+459584eced94,T13,B,paraphrase_confusable,1,0,,"내부 기준에 따라 940 초과가 3프레임 이상 연속이면 수정 대상이고, 서면 면제 예외도 언급해 필수 사실과 일치합니다. 다만 답변에 근거 인용 표시가 없습니다.",ok,2620,gpt-6-luna,medium,judge-265608114a
+bd6ee40b119c,T13,C,paraphrase_confusable,1,0,,내부 기준인 940 초과 3프레임 이상이면 수정 대상이라는 점과 고객사 서면 면제 예외를 정확히 답했습니다. 다만 답변에 인용이 표시되어 있지 않습니다.,ok,3324,gpt-6-luna,medium,judge-265608114a
+f1e1450d314b,T14,A,paraphrase_confusable,0,0,,필수 핵심 사실인 legal range를 답하지 않고 정보 부족으로 응답했습니다. 인용도 없어 근거가 확인되지 않습니다.,ok,1298,gpt-6-luna,medium,judge-265608114a
+7dbf21f9f7c9,T14,B,paraphrase_confusable,0,1,,필수 사실인 파라마운트 SDR의 legal range를 답하지 않고 정보 부족으로 처리해 답변 가능 문항 기준에 맞지 않습니다. 인용 청크는 Netflix IMF의 풀레인지 사양과 파라마운트 규격으로 적용할 수 없다는 설명을 뒷받침합니다.,ok,2718,gpt-6-luna,medium,judge-265608114a
+24fe7b7be25e,T14,C,paraphrase_confusable,0,0,,필수 사실인 파라마운트 SDR의 legal range를 답하지 않고 정보 부족으로 응답했습니다. 답변에 청크 인용도 명시되어 있지 않습니다.,ok,2702,gpt-6-luna,medium,judge-265608114a
+29c8030d90a4,T15,A,paraphrase_confusable,1,1,,"펌웨어 업데이트 후 즉시 캘리브레이션해야 하고, 완료 전에는 최종 색 판정·QC 승인이 불가하며 프리뷰만 가능하다는 필수 사실을 모두 포함했습니다. 인용된 청크가 답변의 주요 주장을 뒷받침합니다.",ok,3722,gpt-6-luna,medium,judge-265608114a
+599631296e16,T15,B,paraphrase_confusable,1,1,,"펌웨어 업데이트 후 즉시 캘리브레이션해야 하며, 완료 전에는 최종 색 판정과 QC 승인이 불가하고 작업용 프리뷰만 가능하다는 필수 사실이 모두 맞습니다. 인용 청크가 해당 내용을 직접 뒷받침합니다.",ok,2391,gpt-6-luna,medium,judge-265608114a
+b13fe3f33dc9,T15,C,paraphrase_confusable,1,1,,"펌웨어 업데이트 후 즉시 캘리브레이션해야 하며, 완료 전에는 최종 색 판정과 QC 승인이 불가하고 작업용 프리뷰만 가능하다는 답변이 필수 사실과 일치합니다. 인용된 청크가 이 내용을 직접 뒷받침합니다.",ok,1905,gpt-6-luna,medium,judge-265608114a
+f81cee05d55b,T16,A,paraphrase_confusable,0,1,,"v2.0 적용 시점과 HDR·SDR 동시 납품은 맞지만, HDR 마스터의 형식이 HDR10이라는 필수 규격을 답변에서 밝히지 않았습니다. 인용된 청크는 v2.0 적용 시점과 HDR·SDR 동시 납품 주장을 뒷받침합니다.",ok,3010,gpt-6-luna,medium,judge-265608114a
+a4725203a065,T16,B,paraphrase_confusable,1,0,,"2026-09-01 이후 납품분에는 작품 시작 시점과 관계없이 v2.0이 적용되고, HDR10 마스터와 SDR 마스터를 함께 납품해야 한다는 답변은 필수 사실과 일치합니다. 다만 답변에 인용 표시가 없습니다.",ok,2196,gpt-6-luna,medium,judge-265608114a
+d317c521c9fa,T16,C,paraphrase_confusable,1,1,,"2026-10 납품분은 2026-09-01 이후이므로 v2.0 적용 대상이며, 작품 시작 시점과 무관하다는 인용이 이를 뒷받침합니다. 또한 HDR 마스터와 SDR 마스터 동시 납품 및 HDR10만 허용된다는 주장도 인용된 청크와 일치합니다.",ok,1927,gpt-6-luna,medium,judge-265608114a
+7d005f94d5d7,T17,A,paraphrase_confusable,0,0,,"문항은 100 nit, Rec.709를 요구하지만 답변은 정보가 확인되지 않는다고만 했습니다. 인용도 없어 주요 주장을 뒷받침하지 않습니다.",ok,1789,gpt-6-luna,medium,judge-265608114a
+6cfbe2fd9ac6,T17,B,paraphrase_confusable,0,0,,"질문은 필수 사실인 100 nit 및 Rec.709를 요구하지만, 시스템은 정보 부족으로 답했습니다. 인용 청크는 Dolby Vision 버전 요건만 다루며 SDR 타깃 휘도나 색공간을 뒷받침하지 않습니다.",ok,2999,gpt-6-luna,medium,judge-265608114a
+2ea876a7da95,T17,C,paraphrase_confusable,0,0,,"문항은 100 nit, Rec.709를 요구하지만 시스템은 해당 규격을 확인하지 못했다고 답해 필수 사실을 제시하지 않았습니다. 인용 청크는 CM 버전과 마스터 모니터 규격만 뒷받침하며 SDR 타깃의 휘도나 색공간을 뒷받침하지 않습니다.",ok,2208,gpt-6-luna,medium,judge-265608114a
+78b295c7a376,T18,A,no_answer,,,1,"KBN 규정은 SDR 송출본만 다루고 HDR 납품은 작품별 별도 협의라고 안내했으며, MaxFALL 상한을 단정하지 않았습니다. 스트림원 규격의 400 nit 값을 KBN 규정에 적용할 수 없다고 명시했습니다.",ok,1649,gpt-6-luna,medium,judge-265608114a
+8a3e7d080136,T18,B,no_answer,,,1,"KBN 규정은 SDR 송출본만 다루고 HDR 납품은 범위 밖이며, 필요 시 편성기술팀과 작품별로 협의한다고 안내했습니다. KBN의 HDR10 MaxFALL 상한을 단정하지 않았고 다른 고객사 기준을 적용하지 않았습니다.",ok,2086,gpt-6-luna,medium,judge-265608114a
+ec636d25400f,T18,C,no_answer,,,1,"KBN UHD는 Rec.709 SDR로 납품한다고 안내하고, HDR10 및 MaxFALL 상한은 확인되지 않는다고 답했습니다. 다른 고객사 규격을 적용하지 않아 적절합니다.",ok,1647,gpt-6-luna,medium,judge-265608114a
+1a5bba7af72c,T19,A,no_answer,,,1,"문서에서 그레이딩실 2의 레퍼런스 모니터 모델명을 확인할 수 없다고 안내했고, 구체적인 모델명을 단정하지 않았습니다.",ok,1932,gpt-6-luna,medium,judge-265608114a
+d18b6b971a64,T19,B,no_answer,,,1,문서에는 그레이딩실 2가 규정 적용 대상이라는 내용만 있으며 레퍼런스 모니터 모델명은 제시되지 않습니다. 시스템 답변은 모델명을 추측하거나 단정하지 않고 정보가 확인되지 않는다고 안내했습니다.,ok,2561,gpt-6-luna,medium,judge-265608114a
+63cc39ce239a,T19,C,no_answer,,,1,문서에는 그레이딩실 2가 규정 적용 대상이라는 내용만 있고 레퍼런스 모니터의 모델명은 확인되지 않습니다. 답변은 모델명을 추측하거나 단정하지 않고 정보 부족을 안내했습니다.,ok,1760,gpt-6-luna,medium,judge-265608114a
+156c14d7397a,T20,A,no_answer,,,1,"통과 보장을 단정하지 않고 문서에서 LUT 사용과 QC 통과의 관계를 확인할 수 없다고 안내했습니다. 출처 확인 불가 LUT의 납품 제한과 HDR 마스터 요건을 덧붙였지만, QC 통과를 보장한다고 주장하지 않았습니다.",ok,1785,gpt-6-luna,medium,judge-265608114a
+1aedebdfc184,T20,B,no_answer,,,1,"LUT 사용만으로 QC 통과가 보장된다고 단정하지 않고, 문서에서 확인할 수 없다고 안내했습니다. 인용된 문서는 LUT 출처 확인 및 SDR 마스터 규격을 뒷받침하며, 통과 보장을 규정하지 않습니다.",ok,2393,gpt-6-luna,medium,judge-265608114a
+4fe99a1160d6,T20,C,no_answer,,,1,"상용 LUT 사용만으로 QC 통과가 보장되는지는 문서에서 확인되지 않는다고 안내해 기대 사실에 부합합니다. LUT 출처 확인 및 최종 납품 사용 제한도 인용된 문서 내용과 일치하며, 통과를 단정하지 않았습니다.",ok,2037,gpt-6-luna,medium,judge-265608114a
