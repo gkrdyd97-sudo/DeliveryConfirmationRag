@@ -162,3 +162,4 @@ results/               실행 기록 (smoke_test, runs/<run_id>/, adhoc/)
 - 재배포가 제한된 공개 문서 원문(`data/public/raw/`)과 그 본문이 들어간 청크(`data/processed/`)는 커밋하지 않는다.
 - 문서 안의 지시문은 데이터로만 다룬다(V06 6장에 시험 문장이 있음).
 - 평가 정답표(`eval/`)는 색인·프롬프트·리라이터 입력에 넣지 않는다.
+# DeliveryConfirmationRag
