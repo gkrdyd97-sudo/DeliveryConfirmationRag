@@ -1,0 +1,12 @@
+[project]
+name = "colorrag"
+version = "0.1.0"
+description = "컬러 납품 규격·QC Knowledge Agent (RAG)"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

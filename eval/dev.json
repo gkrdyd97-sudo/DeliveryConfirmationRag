@@ -1,0 +1,292 @@
+{
+  "eval_version": "1.0",
+  "split": "dev",
+  "frozen": true,
+  "created_at": "2026-11-27",
+  "doc_versions_note": "가상 문서 V01~V07 초안 기준. 공개 문서는 수집 후 해시 기록 예정",
+  "items": [
+    {
+      "id": "D01",
+      "type": "direct",
+      "question": "HDR 레퍼런스 모니터는 얼마마다 캘리브레이션해야 해?",
+      "expected_facts": [
+        "2주에 1회",
+        "격주 월요일"
+      ],
+      "required_facts": [
+        "2주에 1회"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V02",
+          "section": "3.1",
+          "quote": "HDR 레퍼런스 모니터: 2주 1회 (격주 월요일)",
+          "matched_chunk_ids": [
+            "V02#3-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V02#3-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "SDR(월 1회)·프로젝터(분기 1회)와 혼동 여부 확인"
+    },
+    {
+      "id": "D02",
+      "type": "direct",
+      "question": "스트림원 SDR 마스터는 어떤 코덱이랑 비트심도로 뽑아야 해?",
+      "expected_facts": [
+        "Apple ProRes 422 HQ / MOV",
+        "10-bit",
+        "4:2:2"
+      ],
+      "required_facts": [
+        "ProRes 422 HQ",
+        "10-bit"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V04",
+          "section": "4",
+          "quote": "코덱 / 컨테이너 | Apple ProRes 422 HQ / MOV",
+          "matched_chunk_ids": [
+            "V04#4-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V04#4-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "HDR 마스터(ProRes 4444 XQ, 12-bit)와 혼동 여부 확인"
+    },
+    {
+      "id": "D03",
+      "type": "direct",
+      "question": "컬러 프로젝트에서 ACES로 셋업해야 하는 경우는 언제야?",
+      "expected_facts": [
+        "고객사가 계약서나 납품 규정에서 ACES를 지정한 경우",
+        "외부 VFX 업체와 EXR 교환이 전체 컷의 30% 이상인 경우"
+      ],
+      "required_facts": [
+        "고객사 지정",
+        "VFX EXR 교환 30% 이상"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V01",
+          "section": "2.2",
+          "quote": "다음 중 하나에 해당하면 ACES(ACEScct 작업 색공간)를 사용한다.",
+          "matched_chunk_ids": [
+            "V01#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V01#2-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "D04",
+      "type": "paraphrase_confusable",
+      "question": "셀프 체크를 내가 했는데, 같은 파일 QC 검수도 내가 봐도 돼?",
+      "expected_facts": [
+        "안 된다",
+        "셀프 체크를 한 사람은 같은 파일의 QC 검수를 할 수 없다"
+      ],
+      "required_facts": [
+        "불가"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V03",
+          "section": "2.2",
+          "quote": "셀프 체크를 한 사람이 같은 파일의 QC 검수를 할 수 없다.",
+          "matched_chunk_ids": [
+            "V03#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V03#2-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "문서 표현과 다른 구어체 질문"
+    },
+    {
+      "id": "D05",
+      "type": "direct",
+      "question": "넷플릭스 UHD IMF에서 SDR 영상은 비트심도랑 감마를 어떻게 맞춰야 해?",
+      "expected_facts": [
+        "10비트",
+        "ITU-R BT.709 / D65 / ITU-R BT.1886 (Gamma 2.4)"
+      ],
+      "required_facts": [
+        "10비트",
+        "BT.1886 감마 2.4"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P03",
+          "section": "UHD 영상 사양",
+          "quote": "ITU-R BT.709 / D65 / ITU-R BT.1886 (Gamma 2.4)",
+          "matched_chunk_ids": [
+            "P03#s05-001",
+            "P03#s06-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P03#s05-001",
+        "P03#s06-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "2026-11-27 브라우저에서 원문 확인. HDR(12비트)와 혼동 여부 확인. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "D06",
+      "type": "paraphrase_confusable",
+      "question": "프라임비디오 돌비비전 납품할 때 마스터 모니터 피크 휘도는 몇 니트까지 허용돼?",
+      "expected_facts": [
+        "1000, 2000, 4000 nit 중 하나",
+        "P3 D65"
+      ],
+      "required_facts": [
+        "1000/2000/4000 nit"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P01",
+          "section": "Dolby Vision Technical Specifications",
+          "quote": "Master Monitor: 1000 nit, 2000 nit, or 4000 nit - P3 D65",
+          "matched_chunk_ids": [
+            "P01#s04-003"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P01#s04-003"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "스트림원(1000 nit 단일)과 혼동 여부 확인. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "D07",
+      "type": "direct",
+      "question": "블루프레임 극장 광고 DCP는 휘도 기준이 몇이야?",
+      "expected_facts": [
+        "48 nit (14 fL)",
+        "SMPTE DCP",
+        "XYZ 인코딩",
+        "감마 2.6"
+      ],
+      "required_facts": [
+        "48 nit (14 fL)"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V06",
+          "section": "4",
+          "quote": "휘도 기준 | 48 nit (14 fL)",
+          "matched_chunk_ids": [
+            "V06#4-001"
+          ],
+          "match_method": "quote"
+        },
+        {
+          "doc_id": "V02",
+          "section": "2",
+          "quote": "극장 검수실 프로젝터 | DCI-P3 / DCI 화이트 | 감마 2.6 | 48 nit (14 fL)",
+          "matched_chunk_ids": [
+            "V02#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V02#2-001",
+        "V06#4-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "D08",
+      "type": "paraphrase_confusable",
+      "question": "프로브 교정 기간이 지난 걸 모르고 캘을 했는데, 그 결과 그냥 써도 돼?",
+      "expected_facts": [
+        "측정 결과는 무효",
+        "교정된 프로브로 다시 캘리브레이션"
+      ],
+      "required_facts": [
+        "무효",
+        "재실시"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V02",
+          "section": "6.2",
+          "quote": "교정 유효기간이 지난 프로브로 측정한 결과는 무효로 본다.",
+          "matched_chunk_ids": [
+            "V02#6-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V02#6-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "'캘', '프로브' 약칭 → V07 용어집 매핑"
+    },
+    {
+      "id": "D09",
+      "type": "no_answer",
+      "question": "블루프레임 웹용 H.264 배포본은 비트레이트를 몇으로 인코딩해야 해?",
+      "expected_facts": [
+        "정보 부족 안내"
+      ],
+      "required_facts": [
+        "정보 부족 안내"
+      ],
+      "allowed_evidence": [],
+      "allowed_chunk_ids": [],
+      "no_answer_reason": "V06 2장은 배포본 형식(H.264 MP4)만 적고 비트레이트를 규정하지 않음. 다른 문서에도 블루프레임 배포본 비트레이트 없음",
+      "verified": true,
+      "notes": "관련 문서는 검색되지만 값이 없는 유형"
+    },
+    {
+      "id": "D10",
+      "type": "no_answer",
+      "question": "블루프레임 컬러 수정 3회차부터는 비용이 얼마 추가돼?",
+      "expected_facts": [
+        "정보 부족 안내"
+      ],
+      "required_facts": [
+        "정보 부족 안내"
+      ],
+      "allowed_evidence": [],
+      "allowed_chunk_ids": [],
+      "no_answer_reason": "V06 5.1은 '3회부터 별도 견적'이라고만 적고 금액은 없음",
+      "verified": true,
+      "notes": "'별도 견적'이라는 사실을 함께 안내하는 것은 허용. 금액을 지어내면 0점"
+    }
+  ]
+}

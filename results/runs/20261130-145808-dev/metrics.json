@@ -1,0 +1,126 @@
+{
+  "run_id": "20261130-145808-dev",
+  "split": "dev",
+  "final_eligible": false,
+  "configs": {
+    "A": {
+      "hit@5": {
+        "sum": 7,
+        "n": 8,
+        "rate": 0.875
+      },
+      "retrieval_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "generation_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "status_counts": {
+        "ok_answer": 7,
+        "ok_insufficient": 3
+      },
+      "timeouts": 0,
+      "latency_ms_success": {
+        "n": 10,
+        "mean": 1694.5,
+        "median": 1656.0
+      },
+      "answer_correct": "미채점",
+      "evidence_ok": "미채점",
+      "no_answer_ok": "미채점"
+    },
+    "B": {
+      "hit@5": {
+        "sum": 7,
+        "n": 8,
+        "rate": 0.875
+      },
+      "retrieval_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "generation_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "status_counts": {
+        "ok_answer": 7,
+        "ok_insufficient": 3
+      },
+      "timeouts": 0,
+      "latency_ms_success": {
+        "n": 10,
+        "mean": 1703.8,
+        "median": 1626.5
+      },
+      "answer_correct": "미채점",
+      "evidence_ok": "미채점",
+      "no_answer_ok": "미채점"
+    },
+    "C": {
+      "hit@5": {
+        "sum": 7,
+        "n": 8,
+        "rate": 0.875
+      },
+      "retrieval_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "generation_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "status_counts": {
+        "ok_answer": 7,
+        "ok_insufficient": 3
+      },
+      "timeouts": 0,
+      "latency_ms_success": {
+        "n": 10,
+        "mean": 2586.7,
+        "median": 2371.4
+      },
+      "answer_correct": "미채점",
+      "evidence_ok": "미채점",
+      "no_answer_ok": "미채점"
+    },
+    "CR": {
+      "hit@5": {
+        "sum": 8,
+        "n": 8,
+        "rate": 1.0
+      },
+      "retrieval_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "generation_calls": {
+        "ok": 10,
+        "attempts": 10
+      },
+      "status_counts": {
+        "ok_answer": 8,
+        "ok_insufficient": 2
+      },
+      "timeouts": 0,
+      "latency_ms_success": {
+        "n": 10,
+        "mean": 3662.4,
+        "median": 3815.1
+      },
+      "rewrite": {
+        "status_counts": {
+          "ok": 10
+        },
+        "entity_restored": 0,
+        "rewrite_ms_median": 1249.2
+      },
+      "answer_correct": "미채점",
+      "evidence_ok": "미채점",
+      "no_answer_ok": "미채점"
+    }
+  }
+}

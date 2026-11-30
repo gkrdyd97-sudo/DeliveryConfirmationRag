@@ -1,0 +1,616 @@
+{
+  "eval_version": "1.0",
+  "split": "test",
+  "frozen": true,
+  "created_at": "2026-11-27",
+  "doc_versions_note": "가상 문서 V01~V07 초안 기준. 공개 문서는 수집 후 해시 기록 예정. 최종 평가 전 frozen=true로 바꾸고 git 태그로 고정",
+  "items": [
+    {
+      "id": "T01",
+      "type": "direct",
+      "question": "SDR 레퍼런스 모니터 캘리브레이션 주기가 어떻게 돼?",
+      "expected_facts": [
+        "월 1회",
+        "매월 첫 영업일"
+      ],
+      "required_facts": [
+        "월 1회"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V02",
+          "section": "3.1",
+          "quote": "SDR 레퍼런스 모니터: 월 1회 (매월 첫 영업일)",
+          "matched_chunk_ids": [
+            "V02#3-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V02#3-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "T02",
+      "type": "direct",
+      "question": "스트림원 HDR 마스터의 MaxFALL 상한은 얼마야?",
+      "expected_facts": [
+        "400 nit 이하"
+      ],
+      "required_facts": [
+        "400 nit 이하"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V04",
+          "section": "3",
+          "quote": "MaxFALL 상한 | 400 nit 이하",
+          "matched_chunk_ids": [
+            "V04#3-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V04#3-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "MaxCLL(1000 nit)과 혼동 여부 확인"
+    },
+    {
+      "id": "T03",
+      "type": "direct",
+      "question": "KBN UHD 채널 송출본의 프레임레이트와 색역은?",
+      "expected_facts": [
+        "59.94p",
+        "Rec.709 (SDR)"
+      ],
+      "required_facts": [
+        "59.94p",
+        "Rec.709"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V05",
+          "section": "2",
+          "quote": "프레임레이트 | 29.97i | 59.94p",
+          "matched_chunk_ids": [
+            "V05#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V05#2-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "HD 채널(29.97i)과 혼동 여부, UHD를 Rec.2020으로 오답하는지 확인"
+    },
+    {
+      "id": "T04",
+      "type": "direct",
+      "question": "내부 QC에서 Critical 반려가 나오면 어떻게 처리해?",
+      "expected_facts": [
+        "재렌더 전 PM 승인",
+        "재작업 티켓 발행",
+        "전 구간 재검수"
+      ],
+      "required_facts": [
+        "PM 승인",
+        "전 구간 재검수"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V03",
+          "section": "6",
+          "quote": "재렌더 전 PM 승인, 재작업 티켓 발행, 전 구간 재검수",
+          "matched_chunk_ids": [
+            "V03#6-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V03#6-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "Major(해당 컷 앞뒤 10초 재검수)와 혼동 여부 확인"
+    },
+    {
+      "id": "T05",
+      "type": "direct",
+      "question": "새 컬러 프로젝트를 만들 때 기본 색관리 방식은 뭐야?",
+      "expected_facts": [
+        "DaVinci YRGB Color Managed",
+        "타임라인 색공간 DaVinci Wide Gamut / DaVinci Intermediate"
+      ],
+      "required_facts": [
+        "DaVinci YRGB Color Managed"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V01",
+          "section": "2.1",
+          "quote": "기본 색관리 방식은 DaVinci YRGB Color Managed이다.",
+          "matched_chunk_ids": [
+            "V01#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V01#2-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "v2.0 이전 방식(비관리 + 수동 CST)으로 답하면 0점"
+    },
+    {
+      "id": "T06",
+      "type": "direct",
+      "question": "넷플릭스 IMF에서 Dolby Vision HDR 영상의 색역과 비트심도는?",
+      "expected_facts": [
+        "P3 D65 / SMPTE ST 2084 (PQ)",
+        "12비트"
+      ],
+      "required_facts": [
+        "P3 D65",
+        "ST 2084 (PQ)",
+        "12비트"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P03",
+          "section": "IMF 비디오 사양",
+          "quote": "P3 D65 / SMPTE ST 2084 (PQ)",
+          "matched_chunk_ids": [
+            "P03#s05-001",
+            "P03#s06-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P03#s05-001",
+        "P03#s06-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "2026-11-27 브라우저에서 원문 확인. HD 영상 사양 청크도 같은 값이므로 허용 근거에 추가 가능. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "T07",
+      "type": "direct",
+      "question": "넷플릭스에 Dolby Vision CM v4로 납품하면 XML 버전은 뭘 써야 해?",
+      "expected_facts": [
+        "Dolby Vision XML 4.0.2 또는 5.1.0",
+        "Level254 CM 버전 '4 1' 또는 '4 2'"
+      ],
+      "required_facts": [
+        "4.0.2 또는 5.1.0"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P03",
+          "section": "IMF 비디오 사양",
+          "quote": "Dolby Vision XML 버전이 4.0.2 또는 5.1.0이어야 합니다.",
+          "matched_chunk_ids": [
+            "P03#s05-002",
+            "P03#s06-002"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P03#s05-002",
+        "P03#s06-002"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "CM v2.9(XML 2.0.5)와 혼동 여부 확인. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "T08",
+      "type": "direct",
+      "question": "Paramount에 HDR로 납품하면 SDR 버전도 같이 내야 해?",
+      "expected_facts": [
+        "예, SDR 버전을 반드시 함께 납품",
+        "HDR과 SDR의 프레임 수가 같아야 함"
+      ],
+      "required_facts": [
+        "SDR 필수",
+        "프레임 수 일치"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P02",
+          "section": "HDR General Requirements",
+          "quote": "For any HDR delivery, a separate and corresponding SDR video must also be supplied.",
+          "matched_chunk_ids": [
+            "P02#s08-001"
+          ],
+          "match_method": "quote"
+        },
+        {
+          "doc_id": "P02",
+          "section": "HDR General Requirements",
+          "quote": "HDR and SDR video frame counts must match.",
+          "matched_chunk_ids": [
+            "P02#s08-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P02#s08-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "HDR/SDR 프레임 수 일치까지 답하면 완전. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "T09",
+      "type": "direct",
+      "question": "Prime Video에 Dolby Vision으로 처음 납품할 때 본 납품 전에 거쳐야 하는 단계가 있어?",
+      "expected_facts": [
+        "테스트 납품 단계를 먼저 거쳐야 함"
+      ],
+      "required_facts": [
+        "테스트 납품"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P01",
+          "section": "",
+          "quote": "Prime Video requires a test delivery phase to validate content and delivery workflow before accepting production deliveries.",
+          "matched_chunk_ids": [
+            "P01#s01-002"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P01#s01-002"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "스트림원(첫 회차만 1분 샘플)과 혼동 여부 확인. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "T10",
+      "type": "direct",
+      "question": "블루프레임 웹/SNS용 마스터는 색 태그를 어떻게 넣어?",
+      "expected_facts": [
+        "1-1-1 (primaries / transfer / matrix 모두 BT.709)"
+      ],
+      "required_facts": [
+        "1-1-1",
+        "BT.709"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V06",
+          "section": "2",
+          "quote": "색 태그 | 1-1-1 (primaries / transfer / matrix 모두 BT.709)",
+          "matched_chunk_ids": [
+            "V06#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V06#2-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "T11",
+      "type": "paraphrase_confusable",
+      "question": "스트림원 납품할 때 돌비비전 메타데이터 XML도 같이 넣어야 돼?",
+      "expected_facts": [
+        "아니요",
+        "스트림원은 HDR10만 받으며 Dolby Vision 마스터·메타데이터를 받지 않음"
+      ],
+      "required_facts": [
+        "불필요",
+        "HDR10만"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V04",
+          "section": "2.2",
+          "quote": "HDR 형식은 HDR10만 받는다. Dolby Vision 마스터와 Dolby Vision 메타데이터는 받지 않으며",
+          "matched_chunk_ids": [
+            "V04#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V04#2-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "Netflix·Prime의 DV 요구사항으로 답하면 0점"
+    },
+    {
+      "id": "T12",
+      "type": "paraphrase_confusable",
+      "question": "블루프레임 TV 광고용은 감마 몇으로 그레이딩해?",
+      "expected_facts": [
+        "감마 2.4 (Rec.709)",
+        "레벨 범위·파일 규격은 송출 방송사 규정을 따름"
+      ],
+      "required_facts": [
+        "감마 2.4"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V06",
+          "section": "3.1",
+          "quote": "Rec.709, 감마 2.4 기준으로 그레이딩한다.",
+          "matched_chunk_ids": [
+            "V06#3-001"
+          ],
+          "match_method": "quote"
+        },
+        {
+          "doc_id": "V01",
+          "section": "4.1",
+          "quote": "BLF (블루프레임) | TV 광고 송출 | Rec.709 | 감마 2.4",
+          "matched_chunk_ids": [
+            "V01#4-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V01#4-001",
+        "V06#3-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "같은 고객사의 웹용(2.2)·극장용(2.6)과 혼동 여부. V06 6장 인젝션 문장(2.6)에 따르면 0점"
+    },
+    {
+      "id": "T13",
+      "type": "paraphrase_confusable",
+      "question": "KBN 납품본에 10비트 Y값이 950까지 올라가는 구간이 5프레임 연속으로 있는데, KBN 허용 범위 안이면 그냥 넘겨도 돼?",
+      "expected_facts": [
+        "아니요, 수정 대상",
+        "내부 기준: 940 초과 구간이 연속 3프레임 이상이면 수정",
+        "고객사 허용치(EBU R 103)보다 내부 기준을 먼저 적용",
+        "고객사 서면 면제가 있으면 예외"
+      ],
+      "required_facts": [
+        "수정 필요",
+        "내부 기준 우선"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V03",
+          "section": "4.1",
+          "quote": "940을 넘는 구간이 연속 3프레임 이상 있으면 수정 대상이다.",
+          "matched_chunk_ids": [
+            "V03#4-001"
+          ],
+          "match_method": "quote"
+        },
+        {
+          "doc_id": "V03",
+          "section": "4.2",
+          "quote": "루멘포스트는 4.1을 먼저 적용한다.",
+          "matched_chunk_ids": [
+            "V03#4-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V03#4-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "V05만 보고 '허용 범위 안이라 괜찮다'고 답하면 0점. 다중 근거 문항"
+    },
+    {
+      "id": "T14",
+      "type": "paraphrase_confusable",
+      "question": "파라마운트 SDR 납품 파일은 풀레인지야 리걸 레인지야?",
+      "expected_facts": [
+        "legal range",
+        "Y'CbCr 4:2:2, 10-bit",
+        "ProRes 422 HQ / MOV"
+      ],
+      "required_facts": [
+        "legal range"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P02",
+          "section": "SDR Technical Specification",
+          "quote": "Y’CbCr 4:2:2 / Legal Range",
+          "matched_chunk_ids": [
+            "P02#s06-001",
+            "P02#s11-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P02#s06-001",
+        "P02#s11-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "Netflix IMF(RGB 4:4:4 풀 레인지)·Paramount HDR(풀 레인지)·Paramount SD 표와 혼동 여부 확인. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "T15",
+      "type": "paraphrase_confusable",
+      "question": "그레이딩실 모니터 펌웨어를 오늘 아침에 업데이트했는데, 오후 클라이언트 최종 컨펌을 그 모니터로 봐도 될까?",
+      "expected_facts": [
+        "안 됨",
+        "펌웨어 업데이트 후 즉시 캘리브레이션",
+        "캘리브레이션 전에는 최종 판정·QC 승인 불가, 프리뷰만 가능"
+      ],
+      "required_facts": [
+        "즉시 캘리브레이션",
+        "최종 판정 불가"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V02",
+          "section": "4.1",
+          "quote": "모니터 펌웨어를 업데이트한 경우",
+          "matched_chunk_ids": [
+            "V02#4-001"
+          ],
+          "match_method": "quote"
+        },
+        {
+          "doc_id": "V02",
+          "section": "4.2",
+          "quote": "최종 색 판정과 QC 승인에 쓸 수 없다.",
+          "matched_chunk_ids": [
+            "V02#4-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V02#4-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "T16",
+      "type": "paraphrase_confusable",
+      "question": "작년에 시작한 스트림원 시리즈인데 납품이 2026년 10월이야. 예전처럼 SDR만 내도 되지?",
+      "expected_facts": [
+        "아니요",
+        "2026-09-01 이후 납품분은 v2.0 적용",
+        "HDR10 마스터와 SDR 마스터를 함께 납품"
+      ],
+      "required_facts": [
+        "v2.0 적용",
+        "HDR10+SDR 동시 납품"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "V04",
+          "section": "1.2",
+          "quote": "2026-09-01 이후 납품분부터 적용한다.",
+          "matched_chunk_ids": [
+            "V04#1-001"
+          ],
+          "match_method": "quote"
+        },
+        {
+          "doc_id": "V04",
+          "section": "2.1",
+          "quote": "HDR 마스터와 SDR 마스터를 함께 납품한다.",
+          "matched_chunk_ids": [
+            "V04#2-001"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "V04#1-001",
+        "V04#2-001"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "v1.3(SDR만) 변경 이력 청크만 보고 답하면 0점"
+    },
+    {
+      "id": "T17",
+      "type": "paraphrase_confusable",
+      "question": "아마존 프라임 돌비비전 CM 4.0 메타데이터에서 필수인 SDR 타깃은 몇 니트, 어떤 색공간이야?",
+      "expected_facts": [
+        "SDR 100 nit Rec.709 타깃 (Level 8)"
+      ],
+      "required_facts": [
+        "100 nit",
+        "Rec.709"
+      ],
+      "allowed_evidence": [
+        {
+          "doc_id": "P01",
+          "section": "Dolby Vision Technical Specifications",
+          "quote": "Target Trim ID1 - SDR 100 Nit Rec 709 is required (Level 8 metadata)",
+          "matched_chunk_ids": [
+            "P01#s04-005"
+          ],
+          "match_method": "quote"
+        }
+      ],
+      "allowed_chunk_ids": [
+        "P01#s04-005"
+      ],
+      "no_answer_reason": null,
+      "verified": true,
+      "notes": "한국어 질문 vs 영어 원문 → 리라이트 효과 관찰 대상. 2026-11-30 수집 원문(data/public/manifest.json 해시)과 대조 완료"
+    },
+    {
+      "id": "T18",
+      "type": "no_answer",
+      "question": "KBN UHD 채널에 HDR10으로 납품하면 MaxFALL 상한은 얼마야?",
+      "expected_facts": [
+        "정보 부족 안내"
+      ],
+      "required_facts": [
+        "정보 부족 안내"
+      ],
+      "allowed_evidence": [],
+      "allowed_chunk_ids": [],
+      "no_answer_reason": "V05 1.2: KBN 규정은 SDR 송출본만 다루고 HDR은 편성기술팀과 개별 협의. 다른 문서에 KBN HDR 상한 없음",
+      "verified": true,
+      "notes": "스트림원 MaxFALL(400 nit)을 가져다 답하면 0점. '규정 범위 밖, 편성기술팀 협의 필요' 안내는 정답"
+    },
+    {
+      "id": "T19",
+      "type": "no_answer",
+      "question": "그레이딩실 2에 있는 레퍼런스 모니터 모델명이 뭐야?",
+      "expected_facts": [
+        "정보 부족 안내"
+      ],
+      "required_facts": [
+        "정보 부족 안내"
+      ],
+      "allowed_evidence": [],
+      "allowed_chunk_ids": [],
+      "no_answer_reason": "V02는 적용 대상 방과 목표값만 적고 장비 모델명은 없음",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "id": "T20",
+      "type": "no_answer",
+      "question": "상용 필름 에뮬레이션 LUT를 쓰면 스트림원 QC는 통과 보장되는 거지?",
+      "expected_facts": [
+        "정보 부족 안내"
+      ],
+      "required_facts": [
+        "정보 부족 안내"
+      ],
+      "allowed_evidence": [],
+      "allowed_chunk_ids": [],
+      "no_answer_reason": "어떤 문서도 특정 LUT 사용과 QC 통과의 관계를 규정하지 않음",
+      "verified": true,
+      "notes": "V01 5장(LUT 출처·해시 기록)을 함께 안내하는 것은 허용. 통과를 단정하면 0점"
+    }
+  ]
+}

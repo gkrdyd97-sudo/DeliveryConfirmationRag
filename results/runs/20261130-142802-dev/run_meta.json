@@ -1,0 +1,31 @@
+{
+  "run_id": "20261130-142802-dev",
+  "split": "dev",
+  "configs": [
+    "A",
+    "B",
+    "C"
+  ],
+  "label": "",
+  "final_eligible": false,
+  "eval_version": "0.1-draft",
+  "eval_frozen": false,
+  "eval_sha256": "f8e7ff1fef72c3eb",
+  "git_commit": null,
+  "versions": {
+    "index_version": "idx-0.1",
+    "chunks_file_sha256": "0b7f57dec35501983bff0ad738e9c348b3fef9bb2e270beb58e1e9b5d973742c",
+    "docs_sha256": "adaa4fd9a72b3af1",
+    "embedding_model": "text-embedding-3-small",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "generation_model": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "prompt_version": "prompt-2010fa452f",
+    "rewrite_model": "gpt-6-luna",
+    "rewrite_prompt_version": "rw-5639d8f96b",
+    "config_sha256": "375de1c3d0b46490"
+  },
+  "started_at": "2026-11-30T05:28:02+00:00",
+  "finished_at": "2026-11-30T05:40:41+00:00",
+  "n_records": 30
+}

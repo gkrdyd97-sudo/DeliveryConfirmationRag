@@ -1,0 +1,52 @@
+{
+  "P01": {
+    "doc_id": "P01",
+    "title": "Prime Video – Dolby Vision & Dolby Atmos Delivery Requirements",
+    "url": "https://videocentral.amazon.com/support/dolby-delivery?language=en_US",
+    "kind": "html",
+    "fetched_at": "2026-11-30T05:41:42+00:00",
+    "status": "ok",
+    "chars": 9995,
+    "content_sha256": "ca224c22c53c7b1fc92ca4916684be660b2bbd849c771c8910e31c8453e40473"
+  },
+  "P02": {
+    "doc_id": "P02",
+    "title": "Paramount Onboarding Portal – Video Requirements",
+    "url": "https://pop.paramount.com/?p=981",
+    "kind": "html",
+    "fetched_at": "2026-11-30T05:41:43+00:00",
+    "status": "ok",
+    "chars": 14047,
+    "content_sha256": "546a8c10db3fe475fb9d26a7c3ca85e9e2785541088335aa9554d122fa458c78"
+  },
+  "P03": {
+    "doc_id": "P03",
+    "title": "Netflix – IMF 납품 사양 (브랜디드 타이틀)",
+    "url": "https://studiopartner.netflix.net/studio/branded-imf-delivery-specifications",
+    "kind": "html_js",
+    "fetched_at": "2026-11-30T05:57:55+00:00",
+    "status": "ok",
+    "chars": 7979,
+    "content_sha256": "f23c83d5a41b150c5e4f78553a12dbf0532f0ef240696aae885ce022e0ab255c"
+  },
+  "P04": {
+    "doc_id": "P04",
+    "title": "Rec. ITU-R BT.709-6",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf",
+    "kind": "pdf",
+    "fetched_at": "2026-11-30T05:41:56+00:00",
+    "status": "ok",
+    "chars": 21531,
+    "content_sha256": "0253925f74286516cd5b14e4d1bb16f391a6c0d5beeca1727d1bd41d58c08aa1"
+  },
+  "P05": {
+    "doc_id": "P05",
+    "title": "Rec. ITU-R BT.2100-3",
+    "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-3-202502-I!!PDF-E.pdf",
+    "kind": "pdf",
+    "fetched_at": "2026-11-30T05:42:01+00:00",
+    "status": "ok",
+    "chars": 28527,
+    "content_sha256": "bc74ea791a29059215828fd15824e3dda7d441b907a7550609bf64b69c1a35f5"
+  }
+}

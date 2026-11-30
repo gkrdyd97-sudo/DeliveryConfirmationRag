@@ -1,0 +1,18 @@
+# Python 3.10+
+python-dotenv>=1.0
+pyyaml>=6.0
+requests>=2.31
+beautifulsoup4>=4.12
+markdownify>=0.13
+pymupdf>=1.24
+playwright>=1.45          # 설치 후 `playwright install chromium` 필요 (P03 수집용)
+langchain-text-splitters>=0.3
+langchain-openai>=0.2
+langchain-chroma>=0.1
+chromadb>=0.5
+rank-bm25>=0.2.2
+kiwipiepy>=0.18
+sentence-transformers>=3.0  # reranker (STEP 3에서 사용)
+pytest>=8.0                # tests/ (오프라인 흐름 점검)
+streamlit>=1.36           # app.py 실행 화면
+pandas>=2.0

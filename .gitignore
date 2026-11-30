@@ -1,0 +1,17 @@
+# 비밀정보
+.env
+
+# 가상환경·캐시
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 재배포 제한 원문과 재생성 가능한 산출물
+data/public/raw/
+data/index/
+data/processed/
+
+# 모델 가중치 캐시
+.cache/

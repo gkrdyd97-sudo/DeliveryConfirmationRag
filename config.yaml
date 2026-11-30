@@ -1,0 +1,62 @@
+# 실험 설정. 최종 평가 전에 값을 고정하고, 바꾸면 index_version을 올린다.
+
+paths:
+  virtual_dir: data/virtual
+  public_raw_dir: data/public/raw          # fetch_sources.py 결과 (git 제외)
+  public_manifest: data/public/manifest.json
+  chunks: data/processed/chunks.jsonl     # build_chunks.py 결과
+  index_dir: data/index                   # BM25·Chroma 색인 (git 제외)
+
+# 색인에 넣을 문서. enabled=false면 수집·청킹에서 빠진다.
+sources:
+  P01: {enabled: true,  kind: html,      title: "Prime Video – Dolby Vision & Dolby Atmos Delivery Requirements", url: "https://videocentral.amazon.com/support/dolby-delivery?language=en_US", lang: en}
+  P02: {enabled: true,  kind: html,      title: "Paramount Onboarding Portal – Video Requirements",                url: "https://pop.paramount.com/?p=981", lang: en}
+  P03: {enabled: true,  kind: html_js,   title: "Netflix – IMF 납품 사양 (브랜디드 타이틀)",                        url: "https://studiopartner.netflix.net/studio/branded-imf-delivery-specifications", lang: ko}
+  P04: {enabled: true,  kind: pdf,       title: "Rec. ITU-R BT.709-6",                                              url: "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.709-6-201506-I!!PDF-E.pdf", lang: en}
+  P05: {enabled: true,  kind: pdf,       title: "Rec. ITU-R BT.2100-3",                                             url: "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-3-202502-I!!PDF-E.pdf", lang: en}
+  P06: {enabled: false, kind: pdf,       title: "Report ITU-R BT.2408-9",                                           url: "https://www.itu.int/pub/R-REP-BT.2408", lang: en, note: "분량이 커서 기본 제외. 쓰려면 PDF 직접 URL 확인 후 켜기"}
+  P07: {enabled: false, kind: markdown,  title: "ACES Documentation (선정 페이지)",                                  url: "https://github.com/ampas/aces-docs", lang: en, note: "페이지 선정 후 켜기"}
+
+chunking:
+  chunk_size: 700          # 문자 수 (한국어 기준)
+  chunk_overlap: 100
+  add_heading_prefix: true # 청크 본문 앞에 "[문서 제목 > 절 제목]"을 붙여 검색에 쓴다
+
+embedding:
+  provider: openai
+  model: text-embedding-3-small
+
+bm25:
+  tokenizer: kiwi          # 한국어 형태소 + 영어 소문자 토큰
+  k1: 1.5
+  b: 0.75
+
+retrieval:
+  top_k_each: 20           # BM25·Vector 각각 가져올 후보 수
+  fusion: rrf
+  rrf_k: 60
+  final_k: 5
+
+rerank:
+  model: BAAI/bge-reranker-v2-m3   # 다국어 cross-encoder (로컬 실행)
+  candidates: 20
+  output_k: 5
+
+generation:
+  provider: openai
+  model: gpt-6-luna        # 추론 모델. 2026-09 공개, 스냅샷은 gpt-6-luna 하나뿐
+  reasoning_effort: low    # none|low|medium(기본)|high|xhigh|max. 지연 목표(≤10초) 때문에 low로 시작
+  temperature: null        # 추론 모델이라 지원 여부 불명 → 보내지 않음. smoke_test가 지원 여부를 기록
+  max_output_tokens: 2000  # 추론 토큰도 이 한도에 포함되므로 넉넉히
+  timeout_s: 60
+  max_retries: 0           # 재시도는 기록에 따로 남기도록 자동 재시도를 끈다
+  context_chars_each: 1200 # 청크 하나당 컨텍스트에 넣는 최대 글자 수
+  context_chars_total: 6000
+
+rewrite:                   # STEP 5 쿼리 리라이트 (구성 CR = C + 리라이트)
+  model: gpt-6-luna
+  reasoning_effort: none   # 단순 변환이라 추론 없이 빠르게
+  max_output_tokens: 300
+  timeout_s: 15            # 넘으면 원질문으로 fallback
+
+index_version: "idx-0.1"
